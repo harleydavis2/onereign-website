@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg:            #f0f2f5;
+  --bg-pure:       #ffffff;
+  --surface:       #e8eaed;
+  --border:        rgba(0,0,0,0.08);
+  --border-strong: rgba(0,0,0,0.14);
+  --text:          #0a0a0a;
+  --text-muted:    rgba(10,10,10,0.45);
+  --text-dim:      rgba(10,10,10,0.25);
+  --grad-text:     linear-gradient(150deg, #0a0a0a 0%, #555 100%);
+  --font-display:  'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-ui:       'Inter', system-ui, sans-serif;
+  --ease-expo:     cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast:      180ms;
+  --dur-mid:       320ms;
+  --dur-slow:      600ms;
+  --accent:        #5b6af5;
+  --accent-muted:  rgba(91,106,245,0.12);
+  --accent-border: rgba(91,106,245,0.3);
+}
+
+[data-theme="dark"] {
+  --bg:           #0a0a0a;
+  --bg-pure:      #111111;
+  --surface:      #1a1a1a;
+  --border:       rgba(255,255,255,0.08);
+  --border-strong:rgba(255,255,255,0.14);
+  --text:         #f0f0ee;
+  --text-muted:   rgba(240,240,238,0.45);
+  --text-dim:     rgba(240,240,238,0.22);
+  --grad-text:    linear-gradient(150deg, #ffffff 0%, #aaaaaa 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
